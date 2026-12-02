@@ -10,8 +10,8 @@ html {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #f7f7f5;
-    color: #111;
+    background: #090a10;
+    color: #ffffff;
     line-height: 1.6;
 }
 
@@ -157,7 +157,7 @@ h1 {
 .hero p {
     max-width: 650px;
     font-size: 19px;
-    color: #555;
+    color: var(--body-text, #555);
 }
 
 .buttons {
@@ -343,3 +343,111 @@ footer {
     }
 
 }
+
+/* ===== Reusable color themes and text utilities ===== */
+/* Brand palette and section themes */
+:root {
+    --midnight: #090A10;
+    --electric-blue: #2F6BFF;
+    --sunset-orange: #FF7A1A;
+    --surface: var(--midnight);
+    --heading: #ffffff;
+    --body-text: #c5cbd8;
+    --muted: #aeb9ce;
+    --accent: var(--sunset-orange);
+    --link: #8caeff;
+    --button-bg: var(--sunset-orange);
+    --button-text: var(--midnight);
+    --outline: #52658e;
+}
+.theme-dark {
+    --surface: var(--midnight);
+    --heading: #ffffff;
+    --body-text: #c5cbd8;
+    --muted: #aeb9ce;
+    --accent: var(--sunset-orange);
+    --link: #8caeff;
+}
+.theme-blue {
+    --surface: var(--electric-blue);
+    --heading: var(--midnight);
+    --body-text: var(--midnight);
+    --muted: var(--midnight);
+    --accent: var(--midnight);
+    --link: var(--midnight);
+    --outline: #090a10;
+}
+.theme-light {
+    --surface: #f7f7f5;
+    --heading: var(--midnight);
+    --body-text: #394150;
+    --muted: #505b70;
+    --accent: #a43b00;
+    --link: #1748bd;
+}
+.theme-dark, .theme-blue, .theme-light { color: var(--heading); }
+.section-band { background: var(--surface); }
+.logo { color: var(--heading); }
+nav a, .socials a { color: var(--body-text); }
+nav a:hover, .socials a:hover { color: var(--accent); }
+.hero {
+    background-color: var(--midnight);
+    background-image: linear-gradient(105deg, rgba(9,10,16,.96) 5%, rgba(9,10,16,.80) 55%, rgba(47,107,255,.38)), url("Images/Hero Banner Image 2.jpg");
+}
+.hero h1 { color: var(--heading); }
+.hero .small-title, .section .section-label { color: var(--accent); font-weight: 700; }
+.hero p.text-body, .section .about-text, .contact > p:not(.section-label) { color: var(--body-text); }
+.primary, .hero .primary { background: var(--button-bg); color: var(--button-text); border: 1px solid var(--button-bg); font-weight: 700; }
+.primary:hover, .hero .primary:hover { background: #ffa15c; color: var(--midnight); }
+.secondary, .hero .secondary { background: transparent; color: var(--heading); border: 1px solid var(--electric-blue); }
+.secondary:hover, .hero .secondary:hover { background: var(--electric-blue); color: var(--midnight); }
+.project-card { background: #11192c; border: 1px solid #253658; }
+.project-card:hover { border-color: var(--electric-blue); box-shadow: 0 18px 48px rgba(47,107,255,.14); }
+.project-info p { color: var(--body-text); }
+.project-link { color: var(--link); }
+.project-link:hover { color: var(--accent); }
+.skill { background: var(--midnight); color: #ffffff; border: 1px solid var(--midnight); }
+.contact-band { background: radial-gradient(ellipse at top, #172f69, var(--midnight) 70%); }
+footer { color: var(--muted); border-top: 1px solid #253658; }
+/* Explicit color utilities; use text-accent for theme-aware contrast. */
+.text-heading { color: var(--heading); }
+.text-body { color: var(--body-text); }
+.text-muted { color: var(--muted); }
+.text-accent { color: var(--accent); }
+.text-blue { color: var(--electric-blue); }
+.text-orange { color: var(--sunset-orange); }
+.text-white { color: #ffffff; }
+.text-dark { color: var(--midnight); }
+.bg-midnight { background-color: var(--midnight); }
+.bg-blue { background-color: var(--electric-blue); }
+.bg-orange { background-color: var(--sunset-orange); }
+.split-section { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+.section-copy .about-text + .about-text { margin-top: 18px; }
+.section-copy .btn { margin-top: 28px; }
+.portrait-frame { overflow: hidden; border-radius: 24px; background: #dedbd8; }
+.portrait-frame img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 35%; }
+.education-gallery { display: grid; grid-template-columns: 1.7fr 1fr; gap: 24px; margin-top: 32px; }
+.education-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; display: block; }
+.education-gallery img:last-child { object-position: center 25%; }
+.personal-section { grid-template-columns: 0.8fr 1.2fr; }
+.personal-section .portrait-frame img { aspect-ratio: 4 / 4.5; }
+.buttons, .socials { flex-wrap: wrap; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 768px) {
+    .header { flex-wrap: wrap; gap: 16px; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 14px; }
+    .hero { min-height: 70vh; padding: 64px 24px; }
+    .section { padding: 64px 24px; }
+    .split-section, .education-gallery { grid-template-columns: 1fr; }
+    .personal-section .section-copy { grid-row: 1; }
+    .portrait-frame { max-width: 480px; width: 100%; }
+    .education-gallery img:last-child { aspect-ratio: 3 / 4; max-width: 480px; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+}
+
+/* Color accents on personal photography */
+.portrait-frame, .education-gallery img { border: 1px solid var(--electric-blue); }
+.portrait-frame { background: #11192c; box-shadow: 0 18px 50px rgba(47,107,255,.12); }
