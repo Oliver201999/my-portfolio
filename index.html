@@ -1,10 +1,3 @@
-<?php
-require_once "functions.php";
-
-$projects = getProjects();
-$skills = getSkills();
-?>
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,9 +5,9 @@ $skills = getSkills();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Your Name | WordPress Developer</title>
+    <title>Oliver | WordPress Developer</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -22,7 +15,7 @@ $skills = getSkills();
 <header class="header theme-dark">
 
     <a href="#" class="logo">
-        YourName.
+        Oliver.
     </a>
 
     <nav aria-label="Main navigation">
@@ -30,7 +23,7 @@ $skills = getSkills();
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-cta">Contact Me</a>
     </nav>
 
 </header>
@@ -39,40 +32,16 @@ $skills = getSkills();
 <main>
 
     <!-- HERO -->
-    <section class="hero theme-dark">
-
-        <div class="hero-content">
-
-            <p class="small-title text-muted">
-                WORDPRESS DEVELOPER
-            </p>
-
-            <h1 class="text-heading">
-                I build modern,
-                fast and responsive
-                <span class="text-accent">WordPress websites.</span>
-            </h1>
-
-            <p class="text-body">
-                I'm Your Name, a WordPress developer focused on
-                creating clean, user-friendly and responsive websites.
-            </p>
-
-            <div class="buttons">
-
-                <a href="#projects" class="btn primary">
-                    View My Work
-                </a>
-
-                <a href="#contact" class="btn secondary">
-                    Contact Me
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
+    <section class="hero hero-modern theme-dark" id="home">
+  <div class="hero-content">
+    <p class="hero-badge"><span>Portfolio</span> WordPress Developer</p>
+    <h1 class="hero-title">Building websites<br>that <em class="hero-highlight">work</em> for you.</h1>
+    <p class="hero-description">I build modern, responsive and user-friendly WordPress websites for businesses.</p>
+    <div class="hero-actions"><a href="#projects" class="btn hero-primary">View My Work ↗</a><a href="#about" class="btn hero-secondary">About Me →</a></div>
+  </div>
+  <div class="hero-showcase"><div class="browser-window"><div class="browser-toolbar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span> My Portfolio / Selected Work</div><img src="Images/Hero Banner Image 2.jpg" alt="Portfolio website showcase" class="showcase-image" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="showcase-fallback" hidden><p>WORDPRESS DEVELOPMENT</p><h2>Made for the modern web.</h2><a href="#projects">Explore my work →</a></div></div></div>
+  <div class="hero-technologies"><span>WordPress</span><span>HTML</span><span>CSS</span><span>PHP</span><span>JavaScript</span></div>
+</section>
 
 
     <!-- ABOUT -->
@@ -98,38 +67,8 @@ $skills = getSkills();
 
         <div class="projects">
 
-            <?php foreach ($projects as $project): ?>
-
-                <article class="project-card">
-
-                    <img
-                        src="<?= htmlspecialchars($project['image']) ?>"
-                        alt="<?= htmlspecialchars($project['title']) ?>"
-                    >
-
-                    <div class="project-info">
-
-                        <h3>
-                            <?= htmlspecialchars($project['title']) ?>
-                        </h3>
-
-                        <p>
-                            <?= htmlspecialchars($project['description']) ?>
-                        </p>
-
-                        <a
-                            href="<?= htmlspecialchars($project['url']) ?>"
-                            target="_blank" rel="noopener noreferrer"
-                            class="project-link"
-                        >
-                            Visit Website →
-                        </a>
-
-                    </div>
-
-                </article>
-
-            <?php endforeach; ?>
+            <!-- Add your actual project cards here. -->
+            <p class="text-body">Project details coming soon.</p>
 
         </div>
 
@@ -146,13 +85,12 @@ $skills = getSkills();
 
         <div class="skills">
 
-            <?php foreach ($skills as $skill): ?>
-
-                <span class="skill">
-                    <?= htmlspecialchars($skill) ?>
-                </span>
-
-            <?php endforeach; ?>
+            <span class="skill">WordPress</span>
+<span class="skill">HTML</span>
+<span class="skill">CSS</span>
+<span class="skill">JavaScript</span>
+<span class="skill">PHP</span>
+<span class="skill">WooCommerce</span>
 
         </div>
 
@@ -209,7 +147,7 @@ $skills = getSkills();
 
         <div class="socials">
 
-            <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/Oliver201999" target="_blank" rel="noopener noreferrer">
                 GitHub
             </a>
 
@@ -233,8 +171,8 @@ $skills = getSkills();
 <footer>
 
     <p>
-        © <?= date("Y") ?> Your Name.
-        Built with PHP.
+        © 2026 Oliver.
+        Built for the web.
     </p>
 
 </footer>
