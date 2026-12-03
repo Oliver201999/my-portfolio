@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Oliver | WordPress Developer</title>
-<link href="style.css?v=7" rel="stylesheet"/>
+<link href="style.css?v=8" rel="stylesheet"/>
 <style>
 .portfolio-location { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:32px; align-items:center; text-align:left; margin-top:64px; padding:clamp(16px,3vw,32px); border:1px solid #253658; border-radius:20px; background:#11192c; }
 .portfolio-location .location-label { color:var(--sunset-orange,#FF7A1A); font-size:12px; letter-spacing:2px; font-weight:700; margin:0 0 12px; }
@@ -22,7 +22,10 @@
 <a class="logo" href="#home" aria-label="Oliver Caintoy - Home">
     <img src="Images/OLIVER-CAINTOY-logo.webp" alt="Oliver Caintoy Developer" width="1862" height="854" fetchpriority="high"/>
 </a>
-<nav aria-label="Main navigation">
+<button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation" hidden>
+    <span></span><span></span><span></span>
+</button>
+<nav id="main-navigation" aria-label="Main navigation">
 <a href="#about">About</a>
 <a href="#projects">Projects</a>
 <a href="#skills">Skills</a>
@@ -114,7 +117,7 @@
             I'm available for WordPress development,
             website redesigns and maintenance projects.
         </p>
-<a class="btn primary" href="mailto:oliverhcaintoy@gmail.com">
+<a class="btn primary" href="mailto:you@example.com">
             Email Me
         </a>
 <div class="socials">
@@ -151,5 +154,34 @@
     </p>
 </footer>
 <script src="script.js"></script>
+<script>
+(() => {
+    const header = document.querySelector('.header');
+    const toggle = header.querySelector('.menu-toggle');
+    const nav = header.querySelector('#main-navigation');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    function setOpen(open) {
+        header.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', event => {
+        if (mobile.matches && event.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+    document.addEventListener('click', event => {
+        if (!header.contains(event.target)) setOpen(false);
+    });
+    mobile.addEventListener('change', () => setOpen(false));
+    toggle.hidden = false;
+    header.classList.add('menu-ready');
+})();
+</script>
 </body>
 </html>
