@@ -522,3 +522,13 @@ footer { color: var(--muted); border-top: 1px solid #253658; }
     .featured-card:hover .project-thumbnail img,
     .project-card:hover .project-thumbnail img { transform: none; }
 }
+
+
+/* Header brand logo */
+.header { gap: 24px; padding-top: 12px; padding-bottom: 12px; }
+.header .logo { display: inline-flex; align-items: center; flex: 0 0 auto; max-width: 100%; }
+.header .logo img { display: block; width: 240px; max-width: 100%; height: auto; }
+@media (max-width: 768px) {
+    .header { gap: 12px; }
+    .header .logo img { width: 200px; }
+}
