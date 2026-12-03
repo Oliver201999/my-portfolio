@@ -609,3 +609,27 @@ footer { color: var(--muted); border-top: 1px solid #253658; }
 /* Keep the wider navigation from crowding the logo on tablets. */
 @media(min-width:769px) and (max-width:1000px) { .header { flex-wrap:wrap; } .header nav { flex-wrap:wrap; gap:14px; } }
 @media(prefers-reduced-motion:reduce) { .service-inner { transition:none; } .tech-section.is-animated .tech-track { animation:none; } }
+
+
+/* Fanned photo carousel */
+.coverflow-section { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
+.coverflow-section .section-copy { grid-column:1; grid-row:1; }
+.coverflow { grid-column:2; grid-row:1; min-width:0; outline-offset:6px; }
+.coverflow .personal-slide { margin:0; overflow:hidden; border:1px solid #52658e; border-radius:18px; background:#11192c; }
+.coverflow .personal-slide img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; object-position:center; }
+.coverflow .personal-slide figcaption { color:#e5e7eb; padding:12px; text-align:left; }
+.coverflow.is-ready .personal-slides { position:relative; isolation:isolate; perspective:1100px; height:clamp(275px,39vw,490px); }
+.coverflow.is-ready .personal-slide { position:absolute; width:57%; left:5%; top:3%; transform-origin:center; transition:transform .55s cubic-bezier(.2,.7,.2,1), opacity .4s, filter .4s; box-shadow:0 16px 32px #0008; cursor:pointer; }
+.coverflow.is-ready .personal-slide[data-depth="0"] { z-index:3; transform:translateX(0) rotate(0); border-color:#5285ff; }
+.coverflow.is-ready .personal-slide[data-depth="1"] { z-index:2; transform:translateX(35%) translateY(7%) rotate(12deg) rotateY(-14deg) scale(.87); filter:brightness(.8); }
+.coverflow.is-ready .personal-slide[data-depth="2"] { z-index:1; transform:translateX(66%) translateY(13%) rotate(21deg) rotateY(-20deg) scale(.75); filter:brightness(.62); }
+.coverflow.is-ready .personal-slide[data-depth="other"] { opacity:0; pointer-events:none; }
+.coverflow .personal-controls button { width:44px; height:44px; padding:0; font-size:20px; }
+.coverflow .personal-controls button:hover { border-color:var(--sunset-orange); color:var(--sunset-orange); }
+.photo-dots { display:flex; justify-content:center; align-items:center; gap:4px; margin-top:6px; }
+.photo-dots button { border:0; background:transparent; width:32px; height:32px; display:grid; place-items:center; cursor:pointer; }
+.photo-dots button::before { content:''; width:8px; height:8px; border-radius:8px; background:#52658e; transition:width .25s; }
+.photo-dots button[aria-current="true"]::before { width:22px; background:var(--sunset-orange); }
+.photo-dots button:focus-visible { outline:2px solid var(--sunset-orange); }
+@media(max-width:768px) { .coverflow-section { grid-template-columns:minmax(0,1fr); } .coverflow-section .section-copy { grid-column:1; grid-row:1; } .coverflow { grid-column:1; grid-row:2; width:100%; max-width:530px; margin:auto; } .coverflow.is-ready .personal-slides { height:clamp(260px,92vw,440px); } }
+@media(prefers-reduced-motion:reduce) { .coverflow .personal-slide, .photo-dots button::before { transition:none; } }

@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Oliver | WordPress Developer</title>
-    <link href="style.css?v=9" rel="stylesheet" />
+    <link href="style.css?v=10" rel="stylesheet" />
     <style>
         .portfolio-location {
             display: grid;
@@ -391,10 +391,10 @@
             </div>
         </section>
         <!-- BEYOND THE CODE -->
-        <section class="section theme-dark split-section personal-section" id="personal">
-            <div class="personal-carousel" aria-label="Personal photo gallery">
+        <section class="section theme-dark split-section personal-section coverflow-section" id="personal">
+            <div class="personal-carousel coverflow" aria-label="Personal photo gallery" tabindex="0">
                 <div class="personal-slides">
-                    <figure class="portrait-frame personal-slide"><img alt="Relaxing at a cafe" decoding="async"
+                    <figure class="personal-slide"><img alt="Relaxing at a cafe" decoding="async"
                             loading="lazy" src="Images/casual-photo.webp" />
                         <figcaption>Taking a coffee break</figcaption>
                     </figure>
@@ -417,12 +417,13 @@
                         />
                         <figcaption>Exploring new places.</figcaption>
                     </figure>
-                    <!-- Add more personal-slide figures here to enable the carousel controls. -->
+                    <!-- Add more personal-slide figures here. -->
                 </div>
                 <div class="personal-controls" hidden><button type="button" data-photo-step="-1"
                         aria-label="Previous photo">←</button><span class="photo-count"
                         aria-live="polite"></span><button type="button" data-photo-step="1"
                         aria-label="Next photo">→</button></div>
+                <div class="photo-dots" aria-label="Choose photo"></div>
             </div>
             <div class="section-copy">
                 <p class="section-label text-muted">BEYOND THE CODE</p>
@@ -482,7 +483,7 @@
             Built for the web.
         </p>
     </footer>
-    <script src="script.js?v=9"></script>
+    <script src="script.js?v=10"></script>
     <script>
         (() => {
             const header = document.querySelector('.header');
