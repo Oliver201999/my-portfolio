@@ -1,217 +1,517 @@
 <!DOCTYPE html>
 
 <html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Oliver | WordPress Developer</title>
-<link href="style.css?v=9" rel="stylesheet"/>
-<style>
-.portfolio-location { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:32px; align-items:center; text-align:left; margin-top:64px; padding:clamp(16px,3vw,32px); border:1px solid #253658; border-radius:20px; background:#11192c; }
-.portfolio-location .location-label { color:var(--sunset-orange,#FF7A1A); font-size:12px; letter-spacing:2px; font-weight:700; margin:0 0 12px; }
-.portfolio-location h3 { color:#fff; font-size:clamp(26px,4vw,40px); line-height:1.15; margin-bottom:14px; }
-.portfolio-location .location-copy p { margin-left:0; color:var(--body-text,#C5CBD8); margin-bottom:14px; }
-.portfolio-location .location-copy .location-label { color:var(--sunset-orange,#FF7A1A); }
-.portfolio-location .location-map { overflow:hidden; border-radius:12px; border:1px solid var(--electric-blue,#2F6BFF); }
-.portfolio-location iframe { display:block; width:100%; height:350px; border:0; }
-@media(max-width:768px) { .portfolio-location { grid-template-columns:1fr; gap:20px; margin-top:40px; } .portfolio-location iframe { height:280px; } }
-</style>
-</head>
-<body>
-<header class="header theme-dark">
-<a class="logo" href="#home" aria-label="Oliver Caintoy - Home">
-    <img src="Images/OLIVER-CAINTOY-logo.webp" alt="Oliver Caintoy Developer" width="1862" height="854" fetchpriority="high"/>
-</a>
-<button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation" hidden>
-    <span></span><span></span><span></span>
-</button>
-<nav id="main-navigation" aria-label="Main navigation">
-<a href="#about">About</a>
-<a href="#services">Services</a>
-<a href="#projects">Projects</a>
-<a href="#skills">Skills</a>
-<a href="#education">Education</a>
-<a class="nav-cta" href="#contact">Contact Me</a>
-</nav>
-</header>
-<main>
-<!-- HERO -->
-<section class="hero hero-modern theme-dark" id="home">
-<div class="hero-content">
-<p class="hero-badge"><span>Portfolio</span> WordPress Developer</p>
-<h1 class="hero-title">Building websites<br/>that <em class="hero-highlight">work</em> for you.</h1>
-<p class="hero-description">I build modern, responsive and user-friendly WordPress websites for businesses.</p>
-<div class="hero-actions"><a class="btn hero-primary" href="#projects">View My Work ↗</a><a class="btn hero-secondary" href="#about">About Me →</a></div>
-</div>
-<div class="hero-showcase"><div class="browser-window"><div class="browser-toolbar"><span aria-hidden="true" class="browser-dots"><i></i><i></i><i></i></span>My Portfolio / Selected Work</div><div class="featured-panel"><p class="featured-label">FEATURED PROJECTS</p><h2>Made for the modern web.</h2><div class="featured-grid"><article class="featured-card"><a aria-label="Visit ALOHA (opens in a new tab)" class="project-preview-link" href="https://aloha.com/" rel="noopener noreferrer" target="_blank"><div class="project-thumbnail"><img alt="ALOHA homepage screenshot" decoding="async" height="1080" loading="lazy" src="Images/aloha-homepage.webp" width="1920"/></div></a><div class="featured-info"><h3>ALOHA</h3><p>aloha.com</p><a class="project-link" href="https://aloha.com/" rel="noopener noreferrer" target="_blank">Visit website ↗</a></div></article><article class="featured-card"><a aria-label="Visit Unverkannt (opens in a new tab)" class="project-preview-link" href="https://unverkannt.com/" rel="noopener noreferrer" target="_blank"><div class="project-thumbnail"><img alt="Unverkannt homepage screenshot" decoding="async" height="1080" loading="lazy" src="Images/unverkannt-homepage.webp" width="1920"/></div></a><div class="featured-info"><h3>Unverkannt</h3><p>unverkannt.com</p><a class="project-link" href="https://unverkannt.com/" rel="noopener noreferrer" target="_blank">Visit website ↗</a></div></article><article class="featured-card"><a aria-label="Visit Wine to Web (opens in a new tab)" class="project-preview-link" href="http://winetoweb.net/" rel="noopener noreferrer" target="_blank"><div class="project-thumbnail"><img alt="Wine to Web homepage screenshot" decoding="async" height="1080" loading="lazy" src="Images/winetoweb-homepage.webp" width="1920"/></div></a><div class="featured-info"><h3>Wine to Web</h3><p>winetoweb.net</p><a class="project-link" href="http://winetoweb.net/" rel="noopener noreferrer" target="_blank">Visit website ↗</a></div></article><article class="featured-card"><a aria-label="Visit JB Express (opens in a new tab)" class="project-preview-link" href="https://jbsexpressmckinney.com/" rel="noopener noreferrer" target="_blank"><div class="project-thumbnail"><img alt="JB Express homepage screenshot" decoding="async" height="1080" loading="lazy" src="Images/jbsexpress-homepage.webp" width="1920"/></div></a><div class="featured-info"><h3>JB Express</h3><p>jbsexpressmckinney.com</p><a class="project-link" href="https://jbsexpressmckinney.com/" rel="noopener noreferrer" target="_blank">Visit website ↗</a></div></article></div></div></div></div>
-<div class="hero-technologies"><span>WordPress</span><span>HTML</span><span>CSS</span><span>PHP</span><span>JavaScript</span></div>
-</section>
-<!-- ABOUT -->
-<section class="section theme-dark split-section" id="about">
-<div class="section-copy">
-<p class="section-label text-muted">ABOUT ME</p>
-<h2 class="text-heading">WordPress development with simplicity in mind.</h2>
-<p class="about-text text-body">I'm a WordPress developer experienced in building business websites, landing pages, WooCommerce stores and custom WordPress solutions.</p>
-<p class="about-text text-body">I enjoy transforming ideas into websites that are clean, responsive and easy to use.</p>
-<a class="btn primary" href="#contact">Let's Work Together</a>
-</div>
-<figure class="portrait-frame">
-<img alt="Casual studio portrait in a black shirt" decoding="async" height="1408" loading="lazy" src="Images/about-portrait.webp" width="1080"/>
-</figure>
-</section>
-<!-- SERVICES -->
-<section class="section theme-dark services-section" id="services" aria-labelledby="services-heading">
-<p class="section-label">WHAT I DO</p>
-<h2 id="services-heading">Solutions for the modern web.</h2>
-<p class="text-body">Helping businesses build a better online presence.</p>
-<div class="service-grid">
-<button class="service-card" type="button" aria-pressed="false" aria-label="WordPress Development: Custom, responsive WordPress websites built around your business.">
- <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span><strong>WordPress Development</strong><span class="service-hint">Explore service <span>↻</span></span></span>
- <span class="service-face service-back" aria-hidden="true"><strong>WordPress Development</strong><span class="service-description">Custom, responsive WordPress websites built around your business.</span><span class="service-hint">Flip back <span>↶</span></span></span></span>
-</button>
-<button class="service-card" type="button" aria-pressed="false" aria-label="Responsive Web Design: Modern layouts designed to work across desktop, tablet and mobile devices.">
- <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="15" height="12" rx="2"/><path d="M6 20h7m-4-5v5"/><rect x="17" y="9" width="5" height="12" rx="1"/></svg></span><strong>Responsive Web Design</strong><span class="service-hint">Explore service <span>↻</span></span></span>
- <span class="service-face service-back" aria-hidden="true"><strong>Responsive Web Design</strong><span class="service-description">Modern layouts designed to work across desktop, tablet and mobile devices.</span><span class="service-hint">Flip back <span>↶</span></span></span></span>
-</button>
-<button class="service-card" type="button" aria-pressed="false" aria-label="WooCommerce: User-friendly online stores with product pages and shopping functionality.">
- <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg></span><strong>WooCommerce</strong><span class="service-hint">Explore service <span>↻</span></span></span>
- <span class="service-face service-back" aria-hidden="true"><strong>WooCommerce</strong><span class="service-description">User-friendly online stores with product pages and shopping functionality.</span><span class="service-hint">Flip back <span>↶</span></span></span></span>
-</button>
-<button class="service-card" type="button" aria-pressed="false" aria-label="Landing Pages: Focused landing pages designed to turn visitors into potential customers.">
- <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18M8 8v13m4-9h5m-5 4h5"/></svg></span><strong>Landing Pages</strong><span class="service-hint">Explore service <span>↻</span></span></span>
- <span class="service-face service-back" aria-hidden="true"><strong>Landing Pages</strong><span class="service-description">Focused landing pages designed to turn visitors into potential customers.</span><span class="service-hint">Flip back <span>↶</span></span></span></span>
-</button>
-<button class="service-card" type="button" aria-pressed="false" aria-label="Website Optimization: Improve website speed, usability and overall performance.">
- <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0M12 13l5-5"/><circle cx="12" cy="13" r="2"/></svg></span><strong>Website Optimization</strong><span class="service-hint">Explore service <span>↻</span></span></span>
- <span class="service-face service-back" aria-hidden="true"><strong>Website Optimization</strong><span class="service-description">Improve website speed, usability and overall performance.</span><span class="service-hint">Flip back <span>↶</span></span></span></span>
-</button>
-<button class="service-card" type="button" aria-pressed="false" aria-label="Website Maintenance: Keep your website updated, functional and running smoothly.">
- <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3m-8 8-3 3"/></svg></span><strong>Website Maintenance</strong><span class="service-hint">Explore service <span>↻</span></span></span>
- <span class="service-face service-back" aria-hidden="true"><strong>Website Maintenance</strong><span class="service-description">Keep your website updated, functional and running smoothly.</span><span class="service-hint">Flip back <span>↶</span></span></span></span>
-</button>
-</div>
-<a class="btn primary" href="#contact">Let's Discuss Your Project ↗</a>
-</section>
-<!-- PROJECTS -->
-<section class="section theme-dark" id="projects">
-<p class="section-label text-muted">SELECTED WORK</p>
-<h2 class="text-heading">Projects I've worked on.</h2>
-<div class="projects">
-<article class="project-card portfolio-project"><a aria-label="Visit ALOHA (opens in a new tab)" class="project-preview-link" href="https://aloha.com/" rel="noopener noreferrer" target="_blank"><div class="project-thumbnail"><img alt="ALOHA homepage screenshot" decoding="async" height="1080" loading="lazy" src="Images/aloha-homepage.webp" width="1920"/></div></a><div class="project-info"><h3>ALOHA</h3><p>aloha.com</p><a class="project-link" href="https://aloha.com/" rel="noopener noreferrer" target="_blank">Visit website ↗</a></div></article>
-<article class="project-card portfolio-project"><a aria-label="Visit Unverkannt (opens in a new tab)" class="project-preview-link" href="https://unverkannt.com/" rel="noopener noreferrer" target="_blank"><div class="project-thumbnail"><img alt="Unverkannt homepage screenshot" decoding="async" height="1080" loading="lazy" src="Images/unverkannt-homepage.webp" width="1920"/></div></a><div class="project-info"><h3>Unverkannt</h3><p>unverkannt.com</p><a class="project-link" href="https://unverkannt.com/" rel="noopener noreferrer" target="_blank">Visit website ↗</a></div></article>
-<article class="project-card portfolio-project"><a aria-label="Visit Wine to Web (opens in a new tab)" class="project-preview-link" href="http://winetoweb.net/" rel="noopener noreferrer" target="_blank"><div class="project-thumbnail"><img alt="Wine to Web homepage screenshot" decoding="async" height="1080" loading="lazy" src="Images/winetoweb-homepage.webp" width="1920"/></div></a><div class="project-info"><h3>Wine to Web</h3><p>winetoweb.net</p><a class="project-link" href="http://winetoweb.net/" rel="noopener noreferrer" target="_blank">Visit website ↗</a></div></article>
-<article class="project-card portfolio-project"><a aria-label="Visit JB Express (opens in a new tab)" class="project-preview-link" href="https://jbsexpressmckinney.com/" rel="noopener noreferrer" target="_blank"><div class="project-thumbnail"><img alt="JB Express homepage screenshot" decoding="async" height="1080" loading="lazy" src="Images/jbsexpress-homepage.webp" width="1920"/></div></a><div class="project-info"><h3>JB Express</h3><p>jbsexpressmckinney.com</p><a class="project-link" href="https://jbsexpressmckinney.com/" rel="noopener noreferrer" target="_blank">Visit website ↗</a></div></article>
-</div>
-</section>
-<!-- SKILLS -->
-<div class="section-band theme-dark tech-band">
-<section class="section tech-section" id="skills" aria-labelledby="tech-heading">
-<p class="section-label">MY TECH STACK</p><h2 id="tech-heading">Tools I build with.</h2><p class="text-body">The technologies behind my work.</p>
-<div class="tech-window"><div class="tech-track"><ul class="tech-group"><li class="tech-tile"><span class="tech-mark" style="--tech-color:#78B7E0" aria-hidden="true">W</span><span>WordPress</span></li><li class="tech-tile"><span class="tech-mark" style="--tech-color:#E44D26" aria-hidden="true">5</span><span>HTML5</span></li><li class="tech-tile"><span class="tech-mark" style="--tech-color:#408AFF" aria-hidden="true">3</span><span>CSS3</span></li><li class="tech-tile"><span class="tech-mark" style="--tech-color:#F7DF1E" aria-hidden="true">JS</span><span>JavaScript</span></li><li class="tech-tile"><span class="tech-mark" style="--tech-color:#999ACD" aria-hidden="true">php</span><span>PHP</span></li><li class="tech-tile"><span class="tech-mark" style="--tech-color:#AD8AFF" aria-hidden="true">Woo</span><span>WooCommerce</span></li></ul><ul class="tech-group tech-copy" aria-hidden="true"><li class="tech-tile"><span class="tech-mark" style="--tech-color:#78B7E0" aria-hidden="true">W</span><span>WordPress</span></li><li class="tech-tile"><span class="tech-mark" style="--tech-color:#E44D26" aria-hidden="true">5</span><span>HTML5</span></li><li class="tech-tile"><span class="tech-mark" style="--tech-color:#408AFF" aria-hidden="true">3</span><span>CSS3</span></li><li class="tech-tile"><span class="tech-mark" style="--tech-color:#F7DF1E" aria-hidden="true">JS</span><span>JavaScript</span></li><li class="tech-tile"><span class="tech-mark" style="--tech-color:#999ACD" aria-hidden="true">php</span><span>PHP</span></li><li class="tech-tile"><span class="tech-mark" style="--tech-color:#AD8AFF" aria-hidden="true">Woo</span><span>WooCommerce</span></li></ul></div></div>
-<button type="button" class="tech-pause" hidden aria-pressed="false">Pause animation</button>
-</section></div>
-<!-- EDUCATION -->
-<section class="section theme-dark education-section" id="education">
-<p class="section-label text-muted">EDUCATION</p>
-<h2 class="text-heading">My educational background.</h2>
-<p class="about-text text-body">Bachelor of Science in Information Technology</p>
-<p class="text-muted">Caraga State University</p>
-<div class="education-gallery">
-<img alt="Graduation ceremony and diploma" decoding="async" loading="lazy" src="Images/graduation-ceremony.webp"/>
-<img alt="Formal graduation portrait" decoding="async" loading="lazy" src="Images/graduation-portrait.webp"/>
-</div>
-</section>
-<!-- BEYOND THE CODE -->
-<section class="section theme-dark split-section personal-section" id="personal">
-<div class="personal-carousel" aria-label="Personal photo gallery">
-<div class="personal-slides">
-<figure class="portrait-frame personal-slide"><img alt="Relaxing at a cafe" decoding="async" loading="lazy" src="Images/casual-photo.webp"/><figcaption>Taking a coffee break</figcaption></figure>
-<!-- Add more personal-slide figures here to enable the carousel controls. -->
-</div>
-<div class="personal-controls" hidden><button type="button" data-photo-step="-1" aria-label="Previous photo">←</button><span class="photo-count" aria-live="polite"></span><button type="button" data-photo-step="1" aria-label="Next photo">→</button></div>
-</div>
-<div class="section-copy">
-<p class="section-label text-muted">BEYOND THE CODE</p>
-<h2 class="text-heading">A little more about me.</h2>
-<p class="about-text text-body">A glimpse of life away from the screen.</p>
-</div>
-</section>
-<!-- CONTACT -->
-<div class="section-band theme-dark contact-band">
-<section class="section contact" id="contact">
-<p class="section-label text-muted">CONTACT</p>
-<h2 class="text-heading">
-            Have a project in mind?
-        </h2>
-<p>
-            I'm available for WordPress development,
-            website redesigns and maintenance projects.
-        </p>
-<a class="btn primary" href="mailto:oliverhcaintoy@gmail.com">
-            Email Me
-        </a>
-<div class="socials">
-<a href="https://github.com/Oliver201999" rel="noopener noreferrer" target="_blank">
-                GitHub
-            </a>
-<a href="https://linkedin.com/in/yourusername" rel="noopener noreferrer" target="_blank">
-                LinkedIn
-            </a>
-<a href="https://www.facebook.com/oliverhcaintoy/" rel="noopener noreferrer" target="_blank">
-                Facebook
-            </a>
-</div>
 
-<!-- LOCATION -->
-<div class="portfolio-location">
-  <div class="location-copy">
-    <p class="location-label">LOCATION</p>
-    <h3>Where I'm based.</h3>
-    <p>Philippines</p>
-    <a class="project-link" href="https://www.google.com/maps/search/?api=1&amp;query=8.711250813831642%2C125.75734886797706" target="_blank" rel="noopener noreferrer">View location on Google Maps &#8599;</a>
-  </div>
-  <div class="location-map">
-    <iframe title="Google Maps - provided location" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d348.5852969703321!2d125.75734886797706!3d8.711250813831642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3301fd8942d8a83f%3A0x4ac634ee09128eb!2sSweetRose%20Special%20IceCream!5e0!3m2!1sen!2sph!4v1796239990355!5m2!1sen!2sph" width="600" height="450" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
-</div>
-</section>
-</div>
-</main>
-<footer>
-<p>
-        © 2026 Oliver.
-        Built for the web.
-    </p>
-</footer>
-<script src="script.js?v=9"></script>
-<script>
-(() => {
-    const header = document.querySelector('.header');
-    const toggle = header.querySelector('.menu-toggle');
-    const nav = header.querySelector('#main-navigation');
-    const mobile = window.matchMedia('(max-width: 768px)');
-    function setOpen(open) {
-        header.classList.toggle('menu-open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    }
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    nav.addEventListener('click', event => {
-        if (mobile.matches && event.target.closest('a')) setOpen(false);
-    });
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && header.classList.contains('menu-open')) {
-            setOpen(false);
-            toggle.focus();
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Oliver | WordPress Developer</title>
+    <link href="style.css?v=9" rel="stylesheet" />
+    <style>
+        .portfolio-location {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+            gap: 32px;
+            align-items: center;
+            text-align: left;
+            margin-top: 64px;
+            padding: clamp(16px, 3vw, 32px);
+            border: 1px solid #253658;
+            border-radius: 20px;
+            background: #11192c;
         }
-    });
-    document.addEventListener('click', event => {
-        if (!header.contains(event.target)) setOpen(false);
-    });
-    mobile.addEventListener('change', () => setOpen(false));
-    toggle.hidden = false;
-    header.classList.add('menu-ready');
-})();
-</script>
+
+        .portfolio-location .location-label {
+            color: var(--sunset-orange, #FF7A1A);
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin: 0 0 12px;
+        }
+
+        .portfolio-location h3 {
+            color: #fff;
+            font-size: clamp(26px, 4vw, 40px);
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .portfolio-location .location-copy p {
+            margin-left: 0;
+            color: var(--body-text, #C5CBD8);
+            margin-bottom: 14px;
+        }
+
+        .portfolio-location .location-copy .location-label {
+            color: var(--sunset-orange, #FF7A1A);
+        }
+
+        .portfolio-location .location-map {
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--electric-blue, #2F6BFF);
+        }
+
+        .portfolio-location iframe {
+            display: block;
+            width: 100%;
+            height: 350px;
+            border: 0;
+        }
+
+        @media(max-width:768px) {
+            .portfolio-location {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-top: 40px;
+            }
+
+            .portfolio-location iframe {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header theme-dark">
+        <a class="logo" href="#home" aria-label="Oliver Caintoy - Home">
+            <img src="Images/OLIVER-CAINTOY-logo.webp" alt="Oliver Caintoy Developer" width="1862" height="854"
+                fetchpriority="high" />
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
+            aria-controls="main-navigation" hidden>
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-navigation" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a class="nav-cta" href="#contact">Contact Me</a>
+        </nav>
+    </header>
+    <main>
+        <!-- HERO -->
+        <section class="hero hero-modern theme-dark" id="home">
+            <div class="hero-content">
+                <p class="hero-badge"><span>Portfolio</span> WordPress Developer</p>
+                <h1 class="hero-title">Building websites<br />that <em class="hero-highlight">work</em> for you.</h1>
+                <p class="hero-description">I build modern, responsive and user-friendly WordPress websites for
+                    businesses.</p>
+                <div class="hero-actions"><a class="btn hero-primary" href="#projects">View My Work ↗</a><a
+                        class="btn hero-secondary" href="#about">About Me →</a></div>
+            </div>
+            <div class="hero-showcase">
+                <div class="browser-window">
+                    <div class="browser-toolbar"><span aria-hidden="true"
+                            class="browser-dots"><i></i><i></i><i></i></span>My Portfolio / Selected Work</div>
+                    <div class="featured-panel">
+                        <p class="featured-label">FEATURED PROJECTS</p>
+                        <h2>Made for the modern web.</h2>
+                        <div class="featured-grid">
+                            <article class="featured-card"><a aria-label="Visit ALOHA (opens in a new tab)"
+                                    class="project-preview-link" href="https://aloha.com/" rel="noopener noreferrer"
+                                    target="_blank">
+                                    <div class="project-thumbnail"><img alt="ALOHA homepage screenshot" decoding="async"
+                                            height="1080" loading="lazy" src="Images/aloha-homepage.webp"
+                                            width="1920" /></div>
+                                </a>
+                                <div class="featured-info">
+                                    <h3>ALOHA</h3>
+                                    <p>aloha.com</p><a class="project-link" href="https://aloha.com/"
+                                        rel="noopener noreferrer" target="_blank">Visit website ↗</a>
+                                </div>
+                            </article>
+                            <article class="featured-card"><a aria-label="Visit Unverkannt (opens in a new tab)"
+                                    class="project-preview-link" href="https://unverkannt.com/"
+                                    rel="noopener noreferrer" target="_blank">
+                                    <div class="project-thumbnail"><img alt="Unverkannt homepage screenshot"
+                                            decoding="async" height="1080" loading="lazy"
+                                            src="Images/unverkannt-homepage.webp" width="1920" /></div>
+                                </a>
+                                <div class="featured-info">
+                                    <h3>Unverkannt</h3>
+                                    <p>unverkannt.com</p><a class="project-link" href="https://unverkannt.com/"
+                                        rel="noopener noreferrer" target="_blank">Visit website ↗</a>
+                                </div>
+                            </article>
+                            <article class="featured-card"><a aria-label="Visit Wine to Web (opens in a new tab)"
+                                    class="project-preview-link" href="http://winetoweb.net/" rel="noopener noreferrer"
+                                    target="_blank">
+                                    <div class="project-thumbnail"><img alt="Wine to Web homepage screenshot"
+                                            decoding="async" height="1080" loading="lazy"
+                                            src="Images/winetoweb-homepage.webp" width="1920" /></div>
+                                </a>
+                                <div class="featured-info">
+                                    <h3>Wine to Web</h3>
+                                    <p>winetoweb.net</p><a class="project-link" href="http://winetoweb.net/"
+                                        rel="noopener noreferrer" target="_blank">Visit website ↗</a>
+                                </div>
+                            </article>
+                            <article class="featured-card"><a aria-label="Visit JB Express (opens in a new tab)"
+                                    class="project-preview-link" href="https://jbsexpressmckinney.com/"
+                                    rel="noopener noreferrer" target="_blank">
+                                    <div class="project-thumbnail"><img alt="JB Express homepage screenshot"
+                                            decoding="async" height="1080" loading="lazy"
+                                            src="Images/jbsexpress-homepage.webp" width="1920" /></div>
+                                </a>
+                                <div class="featured-info">
+                                    <h3>JB Express</h3>
+                                    <p>jbsexpressmckinney.com</p><a class="project-link"
+                                        href="https://jbsexpressmckinney.com/" rel="noopener noreferrer"
+                                        target="_blank">Visit website ↗</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-technologies">
+                <span>WordPress</span><span>HTML</span><span>CSS</span><span>PHP</span><span>JavaScript</span></div>
+        </section>
+        <!-- ABOUT -->
+        <section class="section theme-dark split-section" id="about">
+            <div class="section-copy">
+                <p class="section-label text-muted">ABOUT ME</p>
+                <h2 class="text-heading">WordPress development with simplicity in mind.</h2>
+                <p class="about-text text-body">I'm a WordPress developer experienced in building business websites,
+                    landing pages, WooCommerce stores and custom WordPress solutions.</p>
+                <p class="about-text text-body">I enjoy transforming ideas into websites that are clean, responsive and
+                    easy to use.</p>
+                <a class="btn primary" href="#contact">Let's Work Together</a>
+            </div>
+            <figure class="portrait-frame">
+                <img alt="Casual studio portrait in a black shirt" decoding="async" height="1408" loading="lazy"
+                    src="Images/about-portrait.webp" width="1080" />
+            </figure>
+        </section>
+        <!-- SERVICES -->
+        <section class="section theme-dark services-section" id="services" aria-labelledby="services-heading">
+            <p class="section-label">WHAT I DO</p>
+            <h2 id="services-heading">Solutions for the modern web.</h2>
+            <p class="text-body">Helping businesses build a better online presence.</p>
+            <div class="service-grid">
+                <button class="service-card" type="button" aria-pressed="false"
+                    aria-label="WordPress Development: Custom, responsive WordPress websites built around your business.">
+                    <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span
+                                class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" />
+                                </svg></span><strong>WordPress Development</strong><span class="service-hint">Explore
+                                service <span>↻</span></span></span>
+                        <span class="service-face service-back" aria-hidden="true"><strong>WordPress
+                                Development</strong><span class="service-description">Custom, responsive WordPress
+                                websites built around your business.</span><span class="service-hint">Flip back
+                                <span>↶</span></span></span></span>
+                </button>
+                <button class="service-card" type="button" aria-pressed="false"
+                    aria-label="Responsive Web Design: Modern layouts designed to work across desktop, tablet and mobile devices.">
+                    <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span
+                                class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="3" width="15" height="12" rx="2" />
+                                    <path d="M6 20h7m-4-5v5" />
+                                    <rect x="17" y="9" width="5" height="12" rx="1" />
+                                </svg></span><strong>Responsive Web Design</strong><span class="service-hint">Explore
+                                service <span>↻</span></span></span>
+                        <span class="service-face service-back" aria-hidden="true"><strong>Responsive Web
+                                Design</strong><span class="service-description">Modern layouts designed to work across
+                                desktop, tablet and mobile devices.</span><span class="service-hint">Flip back
+                                <span>↶</span></span></span></span>
+                </button>
+                <button class="service-card" type="button" aria-pressed="false"
+                    aria-label="WooCommerce: User-friendly online stores with product pages and shopping functionality.">
+                    <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span
+                                class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 3h3l3 12h11l3-9H6" />
+                                    <circle cx="9" cy="20" r="1" />
+                                    <circle cx="19" cy="20" r="1" />
+                                </svg></span><strong>WooCommerce</strong><span class="service-hint">Explore service
+                                <span>↻</span></span></span>
+                        <span class="service-face service-back" aria-hidden="true"><strong>WooCommerce</strong><span
+                                class="service-description">User-friendly online stores with product pages and shopping
+                                functionality.</span><span class="service-hint">Flip back
+                                <span>↶</span></span></span></span>
+                </button>
+                <button class="service-card" type="button" aria-pressed="false"
+                    aria-label="Landing Pages: Focused landing pages designed to turn visitors into potential customers.">
+                    <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span
+                                class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                                    <path d="M3 8h18M8 8v13m4-9h5m-5 4h5" />
+                                </svg></span><strong>Landing Pages</strong><span class="service-hint">Explore service
+                                <span>↻</span></span></span>
+                        <span class="service-face service-back" aria-hidden="true"><strong>Landing Pages</strong><span
+                                class="service-description">Focused landing pages designed to turn visitors into
+                                potential customers.</span><span class="service-hint">Flip back
+                                <span>↶</span></span></span></span>
+                </button>
+                <button class="service-card" type="button" aria-pressed="false"
+                    aria-label="Website Optimization: Improve website speed, usability and overall performance.">
+                    <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span
+                                class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 18a9 9 0 1 1 16 0M12 13l5-5" />
+                                    <circle cx="12" cy="13" r="2" />
+                                </svg></span><strong>Website Optimization</strong><span class="service-hint">Explore
+                                service <span>↻</span></span></span>
+                        <span class="service-face service-back" aria-hidden="true"><strong>Website
+                                Optimization</strong><span class="service-description">Improve website speed, usability
+                                and overall performance.</span><span class="service-hint">Flip back
+                                <span>↶</span></span></span></span>
+                </button>
+                <button class="service-card" type="button" aria-pressed="false"
+                    aria-label="Website Maintenance: Keep your website updated, functional and running smoothly.">
+                    <span class="service-inner"><span class="service-face service-front" aria-hidden="true"><span
+                                class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4" />
+                                    <path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3m-8 8-3 3" />
+                                </svg></span><strong>Website Maintenance</strong><span class="service-hint">Explore
+                                service <span>↻</span></span></span>
+                        <span class="service-face service-back" aria-hidden="true"><strong>Website
+                                Maintenance</strong><span class="service-description">Keep your website updated,
+                                functional and running smoothly.</span><span class="service-hint">Flip back
+                                <span>↶</span></span></span></span>
+                </button>
+            </div>
+            <a class="btn primary" href="#contact">Let's Discuss Your Project ↗</a>
+        </section>
+        <!-- PROJECTS -->
+        <section class="section theme-dark" id="projects">
+            <p class="section-label text-muted">SELECTED WORK</p>
+            <h2 class="text-heading">Projects I've worked on.</h2>
+            <div class="projects">
+                <article class="project-card portfolio-project"><a aria-label="Visit ALOHA (opens in a new tab)"
+                        class="project-preview-link" href="https://aloha.com/" rel="noopener noreferrer"
+                        target="_blank">
+                        <div class="project-thumbnail"><img alt="ALOHA homepage screenshot" decoding="async"
+                                height="1080" loading="lazy" src="Images/aloha-homepage.webp" width="1920" /></div>
+                    </a>
+                    <div class="project-info">
+                        <h3>ALOHA</h3>
+                        <p>aloha.com</p><a class="project-link" href="https://aloha.com/" rel="noopener noreferrer"
+                            target="_blank">Visit website ↗</a>
+                    </div>
+                </article>
+                <article class="project-card portfolio-project"><a aria-label="Visit Unverkannt (opens in a new tab)"
+                        class="project-preview-link" href="https://unverkannt.com/" rel="noopener noreferrer"
+                        target="_blank">
+                        <div class="project-thumbnail"><img alt="Unverkannt homepage screenshot" decoding="async"
+                                height="1080" loading="lazy" src="Images/unverkannt-homepage.webp" width="1920" /></div>
+                    </a>
+                    <div class="project-info">
+                        <h3>Unverkannt</h3>
+                        <p>unverkannt.com</p><a class="project-link" href="https://unverkannt.com/"
+                            rel="noopener noreferrer" target="_blank">Visit website ↗</a>
+                    </div>
+                </article>
+                <article class="project-card portfolio-project"><a aria-label="Visit Wine to Web (opens in a new tab)"
+                        class="project-preview-link" href="http://winetoweb.net/" rel="noopener noreferrer"
+                        target="_blank">
+                        <div class="project-thumbnail"><img alt="Wine to Web homepage screenshot" decoding="async"
+                                height="1080" loading="lazy" src="Images/winetoweb-homepage.webp" width="1920" /></div>
+                    </a>
+                    <div class="project-info">
+                        <h3>Wine to Web</h3>
+                        <p>winetoweb.net</p><a class="project-link" href="http://winetoweb.net/"
+                            rel="noopener noreferrer" target="_blank">Visit website ↗</a>
+                    </div>
+                </article>
+                <article class="project-card portfolio-project"><a aria-label="Visit JB Express (opens in a new tab)"
+                        class="project-preview-link" href="https://jbsexpressmckinney.com/" rel="noopener noreferrer"
+                        target="_blank">
+                        <div class="project-thumbnail"><img alt="JB Express homepage screenshot" decoding="async"
+                                height="1080" loading="lazy" src="Images/jbsexpress-homepage.webp" width="1920" /></div>
+                    </a>
+                    <div class="project-info">
+                        <h3>JB Express</h3>
+                        <p>jbsexpressmckinney.com</p><a class="project-link" href="https://jbsexpressmckinney.com/"
+                            rel="noopener noreferrer" target="_blank">Visit website ↗</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- SKILLS -->
+        <div class="section-band theme-dark tech-band">
+            <section class="section tech-section" id="skills" aria-labelledby="tech-heading">
+                <p class="section-label">MY TECH STACK</p>
+                <h2 id="tech-heading">Tools I build with.</h2>
+                <p class="text-body">The technologies behind my work.</p>
+                <div class="tech-window">
+                    <div class="tech-track">
+                        <ul class="tech-group">
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#78B7E0"
+                                    aria-hidden="true">W</span><span>WordPress</span></li>
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#E44D26"
+                                    aria-hidden="true">5</span><span>HTML5</span></li>
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#408AFF"
+                                    aria-hidden="true">3</span><span>CSS3</span></li>
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#F7DF1E"
+                                    aria-hidden="true">JS</span><span>JavaScript</span></li>
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#999ACD"
+                                    aria-hidden="true">php</span><span>PHP</span></li>
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#AD8AFF"
+                                    aria-hidden="true">Woo</span><span>WooCommerce</span></li>
+                        </ul>
+                        <ul class="tech-group tech-copy" aria-hidden="true">
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#78B7E0"
+                                    aria-hidden="true">W</span><span>WordPress</span></li>
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#E44D26"
+                                    aria-hidden="true">5</span><span>HTML5</span></li>
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#408AFF"
+                                    aria-hidden="true">3</span><span>CSS3</span></li>
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#F7DF1E"
+                                    aria-hidden="true">JS</span><span>JavaScript</span></li>
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#999ACD"
+                                    aria-hidden="true">php</span><span>PHP</span></li>
+                            <li class="tech-tile"><span class="tech-mark" style="--tech-color:#AD8AFF"
+                                    aria-hidden="true">Woo</span><span>WooCommerce</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <button type="button" class="tech-pause" hidden aria-pressed="false">Pause animation</button>
+            </section>
+        </div>
+        <!-- EDUCATION -->
+        <section class="section theme-dark education-section" id="education">
+            <p class="section-label text-muted">EDUCATION</p>
+            <h2 class="text-heading">My educational background.</h2>
+            <p class="about-text text-body">Bachelor of Science in Information Technology</p>
+            <p class="text-muted">Caraga State University</p>
+            <div class="education-gallery">
+                <img alt="Graduation ceremony and diploma" decoding="async" loading="lazy"
+                    src="Images/graduation-ceremony.webp" />
+                <img alt="Formal graduation portrait" decoding="async" loading="lazy"
+                    src="Images/graduation-portrait.webp" />
+            </div>
+        </section>
+        <!-- BEYOND THE CODE -->
+        <section class="section theme-dark split-section personal-section" id="personal">
+            <div class="personal-carousel" aria-label="Personal photo gallery">
+                <div class="personal-slides">
+                    <figure class="portrait-frame personal-slide"><img alt="Relaxing at a cafe" decoding="async"
+                            loading="lazy" src="Images/casual-photo.webp" />
+                        <figcaption>Taking a coffee break</figcaption>
+                    </figure>
+                    <figure class="personal-slide">
+                        <img
+                            src="Images/personal-photo-2.webp"
+                            alt="Life outside work"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <figcaption>Life outside work.</figcaption>
+                    </figure>
+
+                    <figure class="personal-slide">
+                        <img
+                            src="Images/personal-photo-3.webp"
+                            alt="Exploring new places"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <figcaption>Exploring new places.</figcaption>
+                    </figure>
+                    <!-- Add more personal-slide figures here to enable the carousel controls. -->
+                </div>
+                <div class="personal-controls" hidden><button type="button" data-photo-step="-1"
+                        aria-label="Previous photo">←</button><span class="photo-count"
+                        aria-live="polite"></span><button type="button" data-photo-step="1"
+                        aria-label="Next photo">→</button></div>
+            </div>
+            <div class="section-copy">
+                <p class="section-label text-muted">BEYOND THE CODE</p>
+                <h2 class="text-heading">A little more about me.</h2>
+                <p class="about-text text-body">A glimpse of life away from the screen.</p>
+            </div>
+        </section>
+        <!-- CONTACT -->
+        <div class="section-band theme-dark contact-band">
+            <section class="section contact" id="contact">
+                <p class="section-label text-muted">CONTACT</p>
+                <h2 class="text-heading">
+                    Have a project in mind?
+                </h2>
+                <p>
+                    I'm available for WordPress development,
+                    website redesigns and maintenance projects.
+                </p>
+                <a class="btn primary" href="mailto:oliverhcaintoy@gmail.com">
+                    Email Me
+                </a>
+                <div class="socials">
+                    <a href="https://github.com/Oliver201999" rel="noopener noreferrer" target="_blank">
+                        GitHub
+                    </a>
+                    <a href="https://linkedin.com/in/yourusername" rel="noopener noreferrer" target="_blank">
+                        LinkedIn
+                    </a>
+                    <a href="https://www.facebook.com/oliverhcaintoy/" rel="noopener noreferrer" target="_blank">
+                        Facebook
+                    </a>
+                </div>
+
+                <!-- LOCATION -->
+                <div class="portfolio-location">
+                    <div class="location-copy">
+                        <p class="location-label">LOCATION</p>
+                        <h3>Where I'm based.</h3>
+                        <p>Philippines</p>
+                        <a class="project-link"
+                            href="https://www.google.com/maps/search/?api=1&amp;query=8.711250813831642%2C125.75734886797706"
+                            target="_blank" rel="noopener noreferrer">View location on Google Maps &#8599;</a>
+                    </div>
+                    <div class="location-map">
+                        <iframe title="Google Maps - provided location"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d348.5852969703321!2d125.75734886797706!3d8.711250813831642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3301fd8942d8a83f%3A0x4ac634ee09128eb!2sSweetRose%20Special%20IceCream!5e0!3m2!1sen!2sph!4v1796239990355!5m2!1sen!2sph"
+                            width="600" height="450" allowfullscreen loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <p>
+            © 2026 Oliver.
+            Built for the web.
+        </p>
+    </footer>
+    <script src="script.js?v=9"></script>
+    <script>
+        (() => {
+            const header = document.querySelector('.header');
+            const toggle = header.querySelector('.menu-toggle');
+            const nav = header.querySelector('#main-navigation');
+            const mobile = window.matchMedia('(max-width: 768px)');
+            function setOpen(open) {
+                header.classList.toggle('menu-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+            }
+            toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+            nav.addEventListener('click', event => {
+                if (mobile.matches && event.target.closest('a')) setOpen(false);
+            });
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+                    setOpen(false);
+                    toggle.focus();
+                }
+            });
+            document.addEventListener('click', event => {
+                if (!header.contains(event.target)) setOpen(false);
+            });
+            mobile.addEventListener('change', () => setOpen(false));
+            toggle.hidden = false;
+            header.classList.add('menu-ready');
+        })();
+    </script>
 </body>
+
 </html>
