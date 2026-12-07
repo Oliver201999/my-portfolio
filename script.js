@@ -4,12 +4,16 @@
 ======================================== */
 
 document.querySelectorAll('.service-card').forEach(card => {
+
     card.addEventListener('click', () => {
+
         card.setAttribute(
             'aria-pressed',
             String(card.getAttribute('aria-pressed') !== 'true')
         );
+
     });
+
 });
 
 
@@ -18,6 +22,7 @@ document.querySelectorAll('.service-card').forEach(card => {
 ======================================== */
 
 (() => {
+
     const section = document.querySelector('.tech-section');
 
     if (!section) return;
@@ -28,28 +33,39 @@ document.querySelectorAll('.service-card').forEach(card => {
         '(prefers-reduced-motion: reduce)'
     );
 
+
     function sync() {
+
         section.classList.toggle(
             'is-animated',
             !reduced.matches
         );
 
         button.hidden = reduced.matches;
+
     }
 
+
     button.addEventListener('click', () => {
+
         const paused = section.classList.toggle('is-paused');
 
-        button.setAttribute('aria-pressed', String(paused));
+        button.setAttribute(
+            'aria-pressed',
+            String(paused)
+        );
 
         button.textContent = paused
             ? 'Resume animation'
             : 'Pause animation';
+
     });
+
 
     reduced.addEventListener('change', sync);
 
     sync();
+
 })();
 
 
@@ -66,7 +82,9 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
     if (slides.length < 2) return;
 
     const controls = gallery.querySelector('.personal-controls');
+
     const count = gallery.querySelector('.photo-count');
+
     const dots = gallery.querySelector('.photo-dots');
 
     let index = 0;
@@ -92,6 +110,7 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
         slide.addEventListener('click', () => show(i));
 
         return button;
+
     });
 
 
@@ -118,10 +137,12 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
                 'aria-current',
                 String(depth === 0)
             );
+
         });
 
         count.textContent =
             `${index + 1} / ${slides.length}`;
+
     }
 
 
@@ -137,6 +158,7 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
                 );
 
             });
+
         });
 
 
@@ -154,7 +176,9 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
             show(
                 index + (event.key === 'ArrowRight' ? 1 : -1)
             );
+
         }
+
     });
 
 
@@ -163,6 +187,7 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
     let start = null;
 
     const stage = gallery.querySelector('.personal-slides');
+
 
     stage.addEventListener('touchstart', event => {
 
@@ -212,13 +237,18 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
 ======================================== */
 
 (() => {
+
     document.querySelectorAll('.oc-marquee').forEach(root => {
+
 
         /* Prevent duplicate initialization */
 
         if (root.dataset.ocInitialized) return;
 
         root.dataset.ocInitialized = 'true';
+
+
+        /* Select marquee elements */
 
         const stage = root.querySelector('.oc-marquee-stage');
 
@@ -272,19 +302,28 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
 
                 const items = [...group.children];
 
+
+                /* Repeat the original content */
+
                 for (let i = 1; i < count; i++) {
 
                     items.forEach(item => {
+
                         group.append(item.cloneNode(true));
+
                     });
 
                 }
+
 
                 /* Duplicate group for seamless animation */
 
                 track.append(group.cloneNode(true));
 
             });
+
+
+            /* Start CSS animation */
 
             root.classList.add('is-ready');
 
@@ -329,5 +368,152 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
         });
 
     });
+
+})();
+
+
+/* ========================================
+   BREATHING BARS + FILM GRAIN
+======================================== */
+
+(() => {
+
+
+    /* Detect mobile screen sizes */
+
+    const mobile = window.matchMedia(
+        '(max-width: 768px)'
+    );
+
+
+    /* Detect sections visible on screen */
+
+    const observer = 'IntersectionObserver' in window
+
+        ? new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                entry.target.classList.toggle(
+                    'oc-atmosphere-visible',
+                    entry.isIntersecting
+                );
+
+            });
+
+        }) : null;
+
+
+    /* Find all sections using the background effect */
+
+    document.querySelectorAll('[data-oc-atmosphere]')
+        .forEach(section => {
+
+
+            /* Prevent duplicate background layers */
+
+            if (
+                section.querySelector(
+                    ':scope > .oc-atmosphere-layer'
+                )
+            ) return;
+
+
+            /* Create the decorative background layer */
+
+            const layer = document.createElement('div');
+
+            layer.className = 'oc-atmosphere-layer';
+
+            layer.setAttribute('aria-hidden', 'true');
+
+
+            /* Create the vertical bars container */
+
+            const bars = document.createElement('div');
+
+            bars.className = 'oc-atmosphere-bars';
+
+            layer.append(bars);
+
+            section.prepend(layer);
+
+
+            /* Generate responsive vertical bars */
+
+            function buildBars() {
+
+                const count = mobile.matches ? 12 : 20;
+
+                const fragment =
+                    document.createDocumentFragment();
+
+
+                /* Create each individual bar */
+
+                for (let i = 0; i < count; i++) {
+
+                    const bar =
+                        document.createElement('span');
+
+                    bar.className = 'oc-atmosphere-bar';
+
+
+                    /* Gradually increase bar brightness */
+
+                    bar.style.setProperty(
+                        '--oc-bar-level',
+                        (.25 + .75 * i / (count - 1))
+                            .toFixed(3)
+                    );
+
+
+                    /* Stagger each animation */
+
+                    bar.style.setProperty(
+                        '--oc-bar-delay',
+                        `${-i * .16}s`
+                    );
+
+
+                    /* Add the bar to the fragment */
+
+                    fragment.append(bar);
+
+                }
+
+
+                /* Replace existing bars */
+
+                bars.replaceChildren(fragment);
+
+            }
+
+
+            /* Initialize the background */
+
+            buildBars();
+
+
+            /* Rebuild when switching screen sizes */
+
+            mobile.addEventListener('change', buildBars);
+
+
+            /* Pause animations outside the viewport */
+
+            if (observer) {
+
+                observer.observe(section);
+
+            } else {
+
+                section.classList.add(
+                    'oc-atmosphere-visible'
+                );
+
+            }
+
+        });
 
 })();

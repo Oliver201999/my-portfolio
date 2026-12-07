@@ -737,3 +737,66 @@ footer { color: var(--muted); border-top: 1px solid #253658; }
     .oc-marquee .oc-marquee-track, .oc-marquee .oc-marquee-star { animation: none !important; }
     .oc-marquee-pause { display: none; }
 }
+
+/* ===== Breathing bars + film grain ===== */
+[data-oc-atmosphere] {
+    --oc-bar-top: #3455a0;
+    --oc-bar-bottom: #11192c;
+    --oc-bar-strength: .32;
+    --oc-bar-speed: 4s;
+    --oc-grain-strength: .045;
+    position: relative;
+    isolation: isolate;
+}
+[data-oc-atmosphere="bold"] {
+    --oc-bar-top: #2F6BFF;
+    --oc-bar-bottom: #172f69;
+    --oc-bar-strength: .58;
+    --oc-bar-speed: 4s;
+    --oc-grain-strength: .07;
+}
+.oc-atmosphere-layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+.oc-atmosphere-bars {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: clamp(3px, .45vw, 8px);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 72%, transparent);
+}
+.oc-atmosphere-bar {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--oc-bar-top), var(--oc-bar-bottom));
+    opacity: calc(var(--oc-bar-strength) * var(--oc-bar-level));
+    transform-origin: center;
+    animation: oc-atmosphere-breathe var(--oc-bar-speed) ease-in-out infinite;
+    animation-delay: var(--oc-bar-delay);
+    animation-play-state: paused;
+}
+[data-oc-atmosphere].oc-atmosphere-visible .oc-atmosphere-bar {
+    animation-play-state: running;
+}
+@keyframes oc-atmosphere-breathe {
+    0%, 100% { transform: scaleY(1); opacity: calc(var(--oc-bar-strength) * var(--oc-bar-level) * .65); }
+    50% { transform: scaleY(1.27); opacity: calc(var(--oc-bar-strength) * var(--oc-bar-level)); }
+}
+.oc-atmosphere-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: var(--oc-grain-strength);
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .oc-atmosphere-bar { animation: none !important; transform: none; }
+}
