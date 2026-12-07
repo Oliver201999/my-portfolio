@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Oliver | WordPress Developer</title>
-    <link href="style.css?v=13" rel="stylesheet" />
+    <link href="style.css?v=14" rel="stylesheet" />
     <style>
         .portfolio-location {
             display: grid;
@@ -74,6 +74,19 @@
 </head>
 
 <body>
+<!-- CINEMATIC INTRO -->
+<div id="ocg-gate" class="ocg-gate" role="dialog" aria-modal="true" aria-label="Welcome to Oliver's portfolio" hidden>
+  <div class="ocg-top"><span>Oliver Caintoy / Portfolio</span><button class="ocg-skip" type="button">Skip intro</button></div>
+  <div class="ocg-center">
+    <div class="ocg-mask"><img class="ocg-logo" alt="Oliver Caintoy Developer" width="1862" height="854" hidden><span class="ocg-brand">Oliver Caintoy</span></div>
+    <p class="ocg-tag">Building websites that <em>work for you.</em></p>
+    <p class="ocg-sign">Oliver Caintoy</p>
+    <div class="ocg-actions"><button type="button" class="ocg-enter">Enter the site &rarr;</button><button type="button" class="ocg-calm">Calm mode</button></div>
+  </div>
+  <div class="ocg-bottom"><span>WordPress Developer</span><span>Philippines / 2026</span></div>
+  <div class="ocg-progress" aria-hidden="true"></div><div class="ocg-wipe" aria-hidden="true"></div>
+</div>
+
     <header class="header theme-dark">
         <a class="logo" href="#home" aria-label="Oliver Caintoy - Home">
             <img src="Images/OLIVER-CAINTOY-logo.webp" alt="Oliver Caintoy Developer" width="1862" height="854"
@@ -520,8 +533,97 @@
             © 2026 Oliver.
             Built for the web.
         </p>
+    <button class="ocg-replay" type="button" hidden>Replay intro</button>
     </footer>
-    <script src="script.js?v=13"></script>
+    <script>
+/* CINEMATIC INTRO - customization */
+(() => {
+  const CONFIG = {
+    brand: 'Oliver Caintoy', logo: 'Images/OLIVER-CAINTOY-logo.webp',
+    tagline: 'Building websites that ', highlight: 'work for you.', signature: 'Oliver Caintoy',
+    role: 'WordPress Developer', location: 'Philippines / 2026',
+    once: true, auto: false, autoMs: 6500, wipeMs: 600, slideMs: 650,
+    storageKey: 'ocg-intro-seen-v1', eventName: 'ocg:intro-closed'
+  };
+  const gate = document.getElementById('ocg-gate');
+  if (!gate || gate.dataset.ocgReady) return;
+  gate.dataset.ocgReady = '1';
+  document.body.append(gate);
+  const q = s => gate.querySelector(s);
+  const enter = q('.ocg-enter'), calm = q('.ocg-calm'), skip = q('.ocg-skip');
+  const replay = document.querySelector('.ocg-replay');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const logo = q('.ocg-logo'), brand = q('.ocg-brand');
+  brand.textContent = CONFIG.brand;
+  q('.ocg-top span').textContent = CONFIG.brand + ' / Portfolio';
+  q('.ocg-sign').textContent = CONFIG.signature;
+  q('.ocg-bottom span:first-child').textContent = CONFIG.role;
+  q('.ocg-bottom span:last-child').textContent = CONFIG.location;
+  const emphasis = document.createElement('em'); emphasis.textContent = CONFIG.highlight;
+  q('.ocg-tag').replaceChildren(document.createTextNode(CONFIG.tagline), emphasis);
+  if (CONFIG.logo) {
+    logo.addEventListener('load', () => { logo.hidden = false; brand.hidden = true; });
+    logo.addEventListener('error', () => { logo.hidden = true; brand.hidden = false; });
+    logo.src = CONFIG.logo;
+  }
+  gate.style.setProperty('--ocg-auto-ms', CONFIG.autoMs + 'ms');
+  gate.style.setProperty('--ocg-wipe', CONFIG.wipeMs + 'ms');
+  gate.style.setProperty('--ocg-slide', CONFIG.slideMs + 'ms');
+  let open = false, closing = false, timer, watchdog, previous, siblings = [], calmMode = false;
+  const seen = () => { try { return localStorage.getItem(CONFIG.storageKey) === '1'; } catch { return false; } };
+  const remember = () => { try { localStorage.setItem(CONFIG.storageKey, '1'); } catch {} };
+  function emit(reason) { document.dispatchEvent(new CustomEvent(CONFIG.eventName, { detail: { reason, calm: calmMode } })); }
+  function finish(reason) {
+    clearTimeout(timer); clearTimeout(watchdog);
+    gate.hidden = true; gate.classList.remove('ocg-active','ocg-playing','ocg-auto','ocg-closing');
+    document.documentElement.classList.remove('ocg-lock');
+    siblings.forEach(([el, old]) => { el.inert = old; }); siblings = [];
+    open = closing = false;
+    if (previous && previous !== document.body && previous.isConnected) previous.focus({ preventScroll:true });
+    else document.querySelector('.header .logo')?.focus({ preventScroll:true });
+    emit(reason);
+  }
+  function close(reason, instant = false) {
+    if (!open) return;
+    if (closing) { if (instant) finish(reason); return; }
+    remember(); clearTimeout(timer);
+    if (instant || reduced.matches) { finish(reason); return; }
+    closing = true; gate.classList.add('ocg-closing');
+    timer = setTimeout(() => finish(reason), CONFIG.wipeMs + CONFIG.slideMs + 60);
+  }
+  function show() {
+    if (open) return;
+    if (reduced.matches) { emit('reduced-motion'); return; }
+    previous = document.activeElement; open = true; closing = false;
+    gate.hidden = false; gate.classList.add('ocg-active');
+    document.documentElement.classList.add('ocg-lock');
+    siblings = [...document.body.children].filter(el => el !== gate && !['SCRIPT','STYLE','LINK'].includes(el.tagName)).map(el => [el, el.inert]);
+    // Emergency unlock even if a later initialization step throws.
+    watchdog = setTimeout(() => close('timeout', true), Math.max(9000, CONFIG.auto ? CONFIG.autoMs + CONFIG.wipeMs + CONFIG.slideMs + 500 : 9000));
+    siblings.forEach(([el]) => { el.inert = true; });
+    void gate.offsetWidth; gate.classList.add('ocg-playing');
+    if (CONFIG.auto) { gate.classList.add('ocg-auto'); timer = setTimeout(() => close('auto'), CONFIG.autoMs); }
+    enter.focus({ preventScroll:true });
+  }
+  enter.addEventListener('click', () => close('enter'));
+  skip.addEventListener('click', () => close('skip'));
+  calm.addEventListener('click', () => { calmMode = true; document.documentElement.classList.add('ocg-calm'); close('calm', true); });
+  if (replay) { replay.hidden = false; replay.addEventListener('click', show); }
+  document.addEventListener('keydown', e => {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); close('escape', true); }
+    if (e.key === 'Tab') {
+      const buttons = [skip, enter, calm], first = buttons[0], last = buttons[2];
+      if (e.shiftKey && (document.activeElement === first || !gate.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !gate.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    }
+  });
+  reduced.addEventListener('change', e => { if (e.matches && open) close('reduced-motion', true); });
+  if (reduced.matches || (CONFIG.once && seen())) { emit(reduced.matches ? 'reduced-motion' : 'returning'); }
+  else show();
+})();
+    </script>
+    <script src="script.js?v=14"></script>
     <script>
         (() => {
             const header = document.querySelector('.header');
