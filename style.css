@@ -800,3 +800,34 @@ footer { color: var(--muted); border-top: 1px solid #253658; }
 @media (prefers-reduced-motion: reduce) {
     .oc-atmosphere-bar { animation: none !important; transform: none; }
 }
+
+
+/* ===== Physics ID badge ===== */
+.oc-id { min-width:0; width:100%; text-align:center; --oc-id-blue:var(--electric-blue,#2f6bff); --oc-id-orange:var(--sunset-orange,#ff7a1a); }
+.oc-id-stage { position:relative; isolation:isolate; height:clamp(390px,46vw,530px); overflow:hidden; background:radial-gradient(ellipse at 50% 54%,#172748 0%,transparent 69%); }
+.oc-id-rope { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.oc-id-rope path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.oc-id-strap { stroke:var(--oc-id-blue); stroke-width:12; }
+.oc-id-stitch { stroke:#a9c2ff; stroke-width:1.4; stroke-dasharray:3 5; }
+.oc-id-card { position:absolute; left:50%; top:26%; width:min(54%,240px); aspect-ratio: .73; padding:0; border:0; background:none; color:white; font:inherit; text-align:left; cursor:grab; touch-action:none; user-select:none; transform:translateX(-50%); transform-origin:50% 0; perspective:900px; }
+.oc-id-card:active { cursor:grabbing; }
+.oc-id-card:focus-visible,.oc-id-pause:focus-visible { outline:3px solid var(--oc-id-orange); outline-offset:5px; border-radius:15px; }
+.oc-id-clip { position:absolute; z-index:3; top:-9px; left:50%; width:26px; height:16px; transform:translateX(-50%); border-radius:4px; background:linear-gradient(#e0e7f1,#68778f); }
+.oc-id-inner { display:grid; width:100%; height:100%; transform-style:preserve-3d; transition:transform .55s ease; }
+.oc-id-card[aria-pressed="true"] .oc-id-inner { transform:rotateY(180deg); }
+.oc-id-face { grid-area:1/1; min-width:0; min-height:0; display:flex; flex-direction:column; gap:5px; padding:10px; border:1px solid #52658e; border-radius:15px; background:linear-gradient(145deg,#203154,#101725); box-shadow:var(--oc-id-shadow,0 18px 32px #0008); backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+.oc-id-photo { position:relative; flex:1; min-height:0; overflow:hidden; border-radius:9px; background:#253658; }
+.oc-id-photo img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 35%; pointer-events:none; }
+.oc-id-photo::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg,transparent 20%,#fff3 48%,transparent 65%); transform:translateX(var(--oc-id-sheen,0%)); }
+.oc-id-label { color:var(--oc-id-orange); font-size:clamp(8px,1vw,10px); letter-spacing:.08em; font-weight:700; }
+.oc-id-face strong { font-size:clamp(15px,2vw,22px); line-height:1.15; }
+.oc-id-role { color:#c5cbd8; font-size:clamp(11px,1.3vw,13px); line-height:1.35; }
+.oc-id-back { transform:rotateY(180deg); justify-content:center; gap:12px; padding:14px; background:linear-gradient(145deg,#193b85,#11192c); }
+.oc-id-stats { display:grid; gap:5px; font-size:11px; color:#e5e7eb; }
+.oc-id-stats > span { display:flex; align-items:center; gap:7px; border-top:1px solid #52658e; padding-top:5px; }
+.oc-id-stats b { color:#ffe1a0; font-size:17px; }
+.oc-id-hint { font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:#aeb9ce; margin-top:8px; }
+.oc-id-pause { font:inherit; font-size:12px; padding:5px 12px; margin-top:8px; color:#c5cbd8; background:#11192c; border:1px solid #52658e; border-radius:8px; cursor:pointer; }
+.oc-id-pause[hidden] { display:none; }
+@media(max-width:768px) { .oc-id { max-width:480px; margin:auto; } .oc-id-stage { height:clamp(390px,110vw,500px); } }
+@media(prefers-reduced-motion:reduce) { .oc-id-inner { transition:none; } .oc-id-card { touch-action:pan-y; cursor:pointer; } }
