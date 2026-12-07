@@ -205,3 +205,129 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
     controls.hidden = false;
 
 });
+
+
+/* ========================================
+   CROSSED MARQUEE TAPES
+======================================== */
+
+(() => {
+    document.querySelectorAll('.oc-marquee').forEach(root => {
+
+        /* Prevent duplicate initialization */
+
+        if (root.dataset.ocInitialized) return;
+
+        root.dataset.ocInitialized = 'true';
+
+        const stage = root.querySelector('.oc-marquee-stage');
+
+        const button = root.querySelector('.oc-marquee-pause');
+
+        const bands = [
+            ...root.querySelectorAll('.oc-marquee-band')
+        ].map(band => {
+
+            const track = band.querySelector('.oc-marquee-track');
+
+            return {
+                band,
+                track,
+                seed: track.firstElementChild.cloneNode(true)
+            };
+
+        });
+
+        let lastWidth = 0;
+
+
+        /* Build seamless scrolling content */
+
+        function build() {
+
+            const width = stage.clientWidth;
+
+            if (!width || width === lastWidth) return;
+
+            lastWidth = width;
+
+            bands.forEach(({ band, track, seed }) => {
+
+                const group = seed.cloneNode(true);
+
+                track.replaceChildren(group);
+
+                const unitWidth =
+                    group.getBoundingClientRect().width;
+
+                if (!unitWidth) return;
+
+                const count = Math.max(
+                    1,
+                    Math.ceil(
+                        Math.max(width * 2, band.clientWidth)
+                        / group.scrollWidth
+                    )
+                );
+
+                const items = [...group.children];
+
+                for (let i = 1; i < count; i++) {
+
+                    items.forEach(item => {
+                        group.append(item.cloneNode(true));
+                    });
+
+                }
+
+                /* Duplicate group for seamless animation */
+
+                track.append(group.cloneNode(true));
+
+            });
+
+            root.classList.add('is-ready');
+
+        }
+
+
+        /* Initialize marquee */
+
+        build();
+
+
+        /* Rebuild when the screen size changes */
+
+        if ('ResizeObserver' in window) {
+
+            new ResizeObserver(build).observe(stage);
+
+        } else {
+
+            window.addEventListener('resize', build);
+
+        }
+
+
+        /* Pause and resume animation */
+
+        button.hidden = false;
+
+        button.addEventListener('click', () => {
+
+            const paused = root.classList.toggle('is-paused');
+
+            button.setAttribute(
+                'aria-pressed',
+                String(paused)
+            );
+
+            button.textContent = paused
+                ? 'Resume tape animation'
+                : 'Pause tape animation';
+
+        });
+
+    });
+
+})();
