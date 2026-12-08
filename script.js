@@ -1498,3 +1498,485 @@ document.querySelectorAll('.coverflow').forEach(gallery => {
     });
 
 })();
+
+
+/* ========================================
+   SMART STICKY NAVIGATION
+======================================== */
+
+(() => {
+
+    const header = document.querySelector('.oc-nav');
+
+    if (!header || header.dataset.ocNavReady) return;
+
+    header.dataset.ocNavReady = 'true';
+
+    const root = document.documentElement;
+    const nav = header.querySelector('nav');
+    const toggle = header.querySelector('.menu-toggle');
+    const progress = header.querySelector('.oc-nav-progress');
+
+    const mobile = matchMedia('(max-width: 819px)');
+
+    const reduced = matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    const links = [
+        ...nav.querySelectorAll('a[href^="#"]')
+    ];
+
+    const sections = [
+        ...document.querySelectorAll('[data-tone]')
+    ];
+
+    const targets = links
+        .map(link => [
+            link,
+            document.getElementById(link.hash.slice(1))
+        ])
+        .filter(([, section]) => section);
+
+
+    /* Move navigation directly into body */
+
+    if (header.parentElement !== document.body) {
+        document.body.prepend(header);
+    }
+
+
+    /* Navigation state */
+
+    let frame = 0;
+    let open = false;
+    let height = 0;
+    let inertItems = [];
+
+
+    /* ========================================
+       MEASURE NAVIGATION HEIGHT
+    ======================================== */
+
+    function measure() {
+
+        height = header.offsetHeight;
+
+        root.style.setProperty(
+            '--oc-nav-height',
+            height + 'px'
+        );
+
+        schedule();
+
+    }
+
+
+    /* ========================================
+       SCROLL AND READING PROGRESS
+    ======================================== */
+
+    function update() {
+
+        frame = 0;
+
+        const y = Math.max(0, window.scrollY);
+
+        const max = Math.max(
+            0,
+            root.scrollHeight - window.innerHeight
+        );
+
+
+        /* Detect section background tone */
+
+        const rects = sections.map(section => [
+            section,
+            section.getBoundingClientRect()
+        ]);
+
+        const tone = rects.find(([, r]) =>
+            r.top <= 36 && r.bottom > 36
+        )?.[0].dataset.tone || 'dark';
+
+
+        /* Detect active navigation section */
+
+        const line = window.innerHeight * 0.45;
+
+        let active = targets.find(([, section]) => {
+
+            const r = section.getBoundingClientRect();
+
+            return r.top <= line && r.bottom > line;
+
+        })?.[0];
+
+
+        /* Activate contact link at page bottom */
+
+        if (max > 0 && y >= max - 2) {
+
+            active = targets.at(-1)?.[0];
+
+        }
+
+
+        /* Switch light and dark navigation */
+
+        header.dataset.navTone = tone;
+
+
+        /* Enable blurred background after scrolling */
+
+        header.classList.toggle(
+            'oc-nav-scrolled',
+            y > 40
+        );
+
+
+        /* Update orange reading progress line */
+
+        progress.style.transform = `scaleX(${
+            max ? Math.min(1, y / max) : 0
+        })`;
+
+
+        /* Update active navigation underline */
+
+        links.forEach(link => {
+
+            if (link === active) {
+
+                link.setAttribute(
+                    'aria-current',
+                    'location'
+                );
+
+            } else {
+
+                link.removeAttribute('aria-current');
+
+            }
+
+        });
+
+    }
+
+
+    /* ========================================
+       SCROLL PERFORMANCE OPTIMIZATION
+    ======================================== */
+
+    function schedule() {
+
+        if (!frame) {
+
+            frame = requestAnimationFrame(update);
+
+        }
+
+    }
+
+
+    /* ========================================
+       MOBILE FULL-SCREEN MENU
+    ======================================== */
+
+    function setOpen(value, restore = false) {
+
+        value = Boolean(value && mobile.matches);
+
+        if (value === open) return;
+
+        open = value;
+
+        header.classList.toggle('menu-open', open);
+
+        root.classList.toggle('oc-nav-lock', open);
+
+        toggle.setAttribute(
+            'aria-expanded',
+            String(open)
+        );
+
+        toggle.setAttribute(
+            'aria-label',
+            open
+                ? 'Close navigation menu'
+                : 'Open navigation menu'
+        );
+
+
+        /* Disable background interaction */
+
+        if (open) {
+
+            inertItems = [
+                ...document.querySelectorAll(
+                    'body > main, body > footer'
+                )
+            ].map(el => [el, el.inert]);
+
+            inertItems.forEach(([el]) => {
+                el.inert = true;
+            });
+
+        } else {
+
+            inertItems.forEach(([el, old]) => {
+                el.inert = old;
+            });
+
+            inertItems = [];
+
+            if (restore) {
+
+                toggle.focus({
+                    preventScroll: true
+                });
+
+            }
+
+        }
+
+        schedule();
+
+    }
+
+
+    /* Hamburger button interaction */
+
+    toggle.addEventListener('click', () => {
+
+        setOpen(!open);
+
+    });
+
+
+    /* ========================================
+       KEYBOARD ACCESSIBILITY
+    ======================================== */
+
+    document.addEventListener('keydown', e => {
+
+        if (!open) return;
+
+
+        /* Escape closes mobile menu */
+
+        if (e.key === 'Escape') {
+
+            e.preventDefault();
+
+            setOpen(false, true);
+
+        }
+
+
+        /* Keep keyboard focus inside navigation */
+
+        if (e.key === 'Tab') {
+
+            const items = [
+                header.querySelector('.logo'),
+                toggle,
+                ...links
+            ];
+
+            const first = items[0];
+
+            const last = items.at(-1);
+
+            if (
+                e.shiftKey &&
+                document.activeElement === first
+            ) {
+
+                e.preventDefault();
+
+                last.focus();
+
+            } else if (
+                !e.shiftKey &&
+                document.activeElement === last
+            ) {
+
+                e.preventDefault();
+
+                first.focus();
+
+            }
+
+        }
+
+    });
+
+
+    /* Close mobile menu when resizing */
+
+    mobile.addEventListener('change', () => {
+
+        setOpen(false);
+
+        measure();
+
+    });
+
+
+    /* ========================================
+       SMOOTH SCROLLING
+    ======================================== */
+
+    document.addEventListener('click', e => {
+
+        const link = e.target.closest('a[href^="#"]');
+
+        if (
+            !link ||
+            e.defaultPrevented ||
+            e.button !== 0 ||
+            e.ctrlKey ||
+            e.metaKey ||
+            e.shiftKey ||
+            e.altKey
+        ) return;
+
+
+        /* Find corresponding section */
+
+        const target = document.getElementById(
+            link.hash.slice(1)
+        );
+
+        if (!target) return;
+
+        e.preventDefault();
+
+
+        /* Close mobile navigation */
+
+        setOpen(false);
+
+
+        /* Calculate position with header offset */
+
+        const top = target.id === 'home'
+
+            ? 0
+
+            : Math.max(
+                0,
+                target.getBoundingClientRect().top +
+                window.scrollY -
+                height -
+                12
+            );
+
+
+        /* Update URL hash */
+
+        if (location.hash !== link.hash) {
+
+            history.pushState(
+                null,
+                '',
+                link.hash
+            );
+
+        }
+
+
+        /* Accessibility focus */
+
+        if (!target.hasAttribute('tabindex')) {
+
+            target.setAttribute('tabindex', '-1');
+
+        }
+
+        target.focus({
+            preventScroll: true
+        });
+
+
+        /* Native smooth scrolling */
+
+        window.scrollTo({
+
+            top,
+
+            behavior: reduced.matches
+
+                ? 'instant'
+
+                : 'smooth'
+
+        });
+
+    });
+
+
+    /* ========================================
+       INITIALIZE SMART NAVIGATION
+    ======================================== */
+
+    header.classList.add('menu-ready');
+
+    toggle.hidden = false;
+
+
+    /* One passive scroll listener */
+
+    window.addEventListener(
+        'scroll',
+        schedule,
+        { passive: true }
+    );
+
+
+    /* Responsive navigation sizing */
+
+    window.addEventListener(
+        'resize',
+        measure,
+        { passive: true }
+    );
+
+
+    /* Update after page assets load */
+
+    window.addEventListener(
+        'load',
+        measure
+    );
+
+
+    /* Cinematic intro compatibility */
+
+    document.addEventListener(
+        'ocg:intro-closed',
+        measure
+    );
+
+
+    /* Detect content height changes */
+
+    if ('ResizeObserver' in window) {
+
+        const observer = new ResizeObserver(measure);
+
+        observer.observe(header);
+
+        observer.observe(
+            document.querySelector('main')
+        );
+
+    }
+
+
+    /* Initial navigation measurement */
+
+    measure();
+
+})();

@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Oliver | WordPress Developer</title>
-    <link href="style.css?v=14" rel="stylesheet" />
+    <link href="style.css?v=15" rel="stylesheet" />
     <style>
         .portfolio-location {
             display: grid;
@@ -87,7 +87,7 @@
   <div class="ocg-progress" aria-hidden="true"></div><div class="ocg-wipe" aria-hidden="true"></div>
 </div>
 
-    <header class="header theme-dark">
+    <header class="header theme-dark oc-nav">
         <a class="logo" href="#home" aria-label="Oliver Caintoy - Home">
             <img src="Images/OLIVER-CAINTOY-logo.webp" alt="Oliver Caintoy Developer" width="1862" height="854"
                 fetchpriority="high" />
@@ -104,10 +104,11 @@
             <a href="#education">Education</a>
             <a class="nav-cta" href="#contact">Contact Me</a>
         </nav>
+        <div class="oc-nav-progress" aria-hidden="true"></div>
     </header>
     <main>
         <!-- HERO -->
-        <section class="hero hero-modern theme-dark" id="home" data-oc-atmosphere="subtle">
+        <section class="hero hero-modern theme-dark" id="home" data-oc-atmosphere="subtle" data-tone="dark">
             <div class="hero-content">
                 <p class="hero-badge"><span>Portfolio</span> WordPress Developer</p>
                 <h1 class="hero-title">Building websites<br />that <em class="hero-highlight">work</em> for you.</h1>
@@ -185,7 +186,7 @@
                 <span>WordPress</span><span>HTML</span><span>CSS</span><span>PHP</span><span>JavaScript</span></div>
         </section>
         <!-- ABOUT -->
-        <section class="section theme-dark split-section" id="about">
+        <section class="section theme-dark split-section" id="about" data-tone="dark">
             <div class="section-copy">
                 <p class="section-label text-muted">ABOUT ME</p>
                 <h2 class="text-heading">WordPress development with simplicity in mind.</h2>
@@ -221,7 +222,7 @@
 </div>
         </section>
         <!-- SERVICES -->
-        <section class="section theme-dark services-section" id="services" aria-labelledby="services-heading">
+        <section class="section theme-dark services-section" id="services" aria-labelledby="services-heading" data-tone="dark">
             <p class="section-label">WHAT I DO</p>
             <h2 id="services-heading">Solutions for the modern web.</h2>
             <p class="text-body">Helping businesses build a better online presence.</p>
@@ -315,7 +316,7 @@
             <a class="btn primary" href="#contact">Let's Discuss Your Project ↗</a>
         </section>
         <!-- CROSSED MARQUEE TAPES -->
-        <div class="oc-marquee">
+        <div class="oc-marquee" data-tone="dark">
             <div class="oc-marquee-stage" aria-hidden="true">
                 <div class="oc-marquee-band oc-marquee-back">
                     <div class="oc-marquee-track"><div class="oc-marquee-group">
@@ -333,7 +334,7 @@
             <button class="oc-marquee-pause" type="button" aria-pressed="false" hidden>Pause tape animation</button>
         </div>
         <!-- PROJECTS -->
-        <section class="section theme-dark" id="projects">
+        <section class="section theme-dark" id="projects" data-tone="dark">
             <p class="section-label text-muted">SELECTED WORK</p>
             <h2 class="text-heading">Projects I've worked on.</h2>
             <div class="projects">
@@ -389,7 +390,7 @@
         </section>
         <!-- SKILLS -->
         <div class="section-band theme-dark tech-band">
-            <section class="section tech-section" id="skills" aria-labelledby="tech-heading">
+            <section class="section tech-section" id="skills" aria-labelledby="tech-heading" data-tone="dark">
                 <p class="section-label">MY TECH STACK</p>
                 <h2 id="tech-heading">Tools I build with.</h2>
                 <p class="text-body">The technologies behind my work.</p>
@@ -429,7 +430,7 @@
             </section>
         </div>
         <!-- EDUCATION -->
-        <section class="section theme-dark education-section" id="education">
+        <section class="section theme-dark education-section" id="education" data-tone="dark">
             <p class="section-label text-muted">EDUCATION</p>
             <h2 class="text-heading">My educational background.</h2>
             <p class="about-text text-body">Bachelor of Science in Information Technology</p>
@@ -442,7 +443,7 @@
             </div>
         </section>
         <!-- BEYOND THE CODE -->
-        <section class="section theme-dark split-section personal-section coverflow-section" id="personal">
+        <section class="section theme-dark split-section personal-section coverflow-section" id="personal" data-tone="dark">
             <div class="personal-carousel coverflow" aria-label="Personal photo gallery" tabindex="0">
                 <div class="personal-slides">
                     <figure class="personal-slide"><img alt="Relaxing at a cafe" decoding="async"
@@ -484,7 +485,7 @@
         </section>
         <!-- CONTACT -->
         <div class="section-band theme-dark contact-band" data-oc-atmosphere="bold">
-            <section class="section contact" id="contact">
+            <section class="section contact" id="contact" data-tone="dark">
                 <p class="section-label text-muted">CONTACT</p>
                 <h2 class="text-heading">
                     Have a project in mind?
@@ -528,7 +529,7 @@
             </section>
         </div>
     </main>
-    <footer>
+    <footer data-tone="dark">
         <p>
             © 2026 Oliver.
             Built for the web.
@@ -623,36 +624,8 @@
   else show();
 })();
     </script>
-    <script src="script.js?v=14"></script>
-    <script>
-        (() => {
-            const header = document.querySelector('.header');
-            const toggle = header.querySelector('.menu-toggle');
-            const nav = header.querySelector('#main-navigation');
-            const mobile = window.matchMedia('(max-width: 768px)');
-            function setOpen(open) {
-                header.classList.toggle('menu-open', open);
-                toggle.setAttribute('aria-expanded', String(open));
-                toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-            }
-            toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-            nav.addEventListener('click', event => {
-                if (mobile.matches && event.target.closest('a')) setOpen(false);
-            });
-            document.addEventListener('keydown', event => {
-                if (event.key === 'Escape' && header.classList.contains('menu-open')) {
-                    setOpen(false);
-                    toggle.focus();
-                }
-            });
-            document.addEventListener('click', event => {
-                if (!header.contains(event.target)) setOpen(false);
-            });
-            mobile.addEventListener('change', () => setOpen(false));
-            toggle.hidden = false;
-            header.classList.add('menu-ready');
-        })();
-    </script>
+    <script src="script.js?v=15"></script>
+
 </body>
 
 </html>
